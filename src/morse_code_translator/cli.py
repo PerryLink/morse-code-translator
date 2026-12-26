@@ -10,10 +10,10 @@ console = Console()
 
 @click.group(invoke_without_command=True)
 @click.pass_context
-@click.option('-e', '--encode', 'encode_text', help='编码文本为摩尔斯电码')
-@click.option('-d', '--decode', 'decode_text', help='解码摩尔斯电码为文本')
-@click.option('-o', '--output', 'output_file', help='输出到文件')
-@click.option('-i', '--interactive', is_flag=True, help='交互模式')
+@click.option("-e", "--encode", "encode_text", help="编码文本为摩尔斯电码")
+@click.option("-d", "--decode", "decode_text", help="解码摩尔斯电码为文本")
+@click.option("-o", "--output", "output_file", help="输出到文件")
+@click.option("-i", "--interactive", is_flag=True, help="交互模式")
 def main(ctx, encode_text, decode_text, output_file, interactive):
     """摩尔斯电码翻译器 - 秘密通信工具"""
 
@@ -32,8 +32,8 @@ def main(ctx, encode_text, decode_text, output_file, interactive):
 
 
 @main.command()
-@click.argument('text')
-@click.option('-o', '--output', 'output_file', help='输出到文件')
+@click.argument("text")
+@click.option("-o", "--output", "output_file", help="输出到文件")
 def encode(text, output_file):
     """编码文本为摩尔斯电码"""
     result = core.encode(text)
@@ -41,8 +41,8 @@ def encode(text, output_file):
 
 
 @main.command()
-@click.argument('morse')
-@click.option('-o', '--output', 'output_file', help='输出到文件')
+@click.argument("morse")
+@click.option("-o", "--output", "output_file", help="输出到文件")
 def decode(morse, output_file):
     """解码摩尔斯电码为文本"""
     result = core.decode(morse)
@@ -54,34 +54,33 @@ def display_result(title, result, output_file=None):
     console.print(Panel(result, title=title, border_style="green"))
 
     if output_file:
-        with open(output_file, 'w', encoding='utf-8') as f:
+        with open(output_file, "w", encoding="utf-8") as f:
             f.write(result)
         console.print(f"[green]已保存到: {output_file}[/green]")
 
 
 def interactive_mode():
     """交互模式"""
-    console.print(Panel(
-        "摩尔斯电码翻译器 - 交互模式\n"
-        "输入 'e:文本' 进行编码\n"
-        "输入 'd:摩尔斯码' 进行解码\n"
-        "输入 'q' 退出",
-        border_style="cyan"
-    ))
+    console.print(
+        Panel(
+            "摩尔斯电码翻译器 - 交互模式\n" "输入 'e:文本' 进行编码\n" "输入 'd:摩尔斯码' 进行解码\n" "输入 'q' 退出",
+            border_style="cyan",
+        )
+    )
 
     while True:
         try:
             user_input = input("\n> ").strip()
 
-            if user_input.lower() == 'q':
+            if user_input.lower() == "q":
                 console.print("[yellow]再见![/yellow]")
                 break
 
-            if user_input.startswith('e:'):
+            if user_input.startswith("e:"):
                 text = user_input[2:].strip()
                 result = core.encode(text)
                 console.print(f"[green]编码: {result}[/green]")
-            elif user_input.startswith('d:'):
+            elif user_input.startswith("d:"):
                 morse = user_input[2:].strip()
                 result = core.decode(morse)
                 console.print(f"[green]解码: {result}[/green]")
@@ -95,5 +94,5 @@ def interactive_mode():
             console.print(f"[red]错误: {e}[/red]")
 
 
-if __name__ == '__main__':
+if __name__ == "__main__":
     main()

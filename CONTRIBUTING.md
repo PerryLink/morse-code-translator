@@ -28,7 +28,7 @@ If you encounter any bugs or have feature requests, please:
 
 #### Prerequisites
 
-- Python 3.8.1 or higher
+- Python 3.10 or higher
 - Poetry (for dependency management)
 - Git
 
@@ -178,7 +178,7 @@ Use clear and descriptive commit messages:
 
 #### 前置要求
 
-- Python 3.8.1 或更高版本
+- Python 3.10 或更高版本
 - Poetry(用于依赖管理)
 - Git
 

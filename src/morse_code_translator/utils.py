@@ -10,7 +10,7 @@ def validate_morse_code(morse: str) -> bool:
     Returns:
         是否为有效的摩尔斯电码
     """
-    valid_chars = {'.', '-', ' ', '/'}
+    valid_chars = {".", "-", " ", "/"}
     return all(c in valid_chars for c in morse)
 
 

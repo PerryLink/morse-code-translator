@@ -1,6 +1,6 @@
 # 📡 Morse Code Translator
 
-[![Python Version](https://img.shields.io/badge/python-3.8.1%2B-blue.svg)](https://www.python.org/downloads/)
+[![Python Version](https://img.shields.io/badge/python-3.10%2B-blue.svg)](https://www.python.org/downloads/)
 [![License](https://img.shields.io/badge/license-Apache%202.0-green.svg)](LICENSE)
 [![Poetry](https://img.shields.io/badge/poetry-managed-blue.svg)](https://python-poetry.org/)
 
@@ -178,7 +178,7 @@ morse-code-translator/
 
 ### Core Dependencies | 核心依赖
 
-- **Python** ^3.8.1 - Programming language | 编程语言
+- **Python** ^3.10 - Programming language | 编程语言
 - **Click** ^8.1.0 - CLI framework | CLI 框架
 - **Rich** ^13.0.0 - Terminal beautification | 终端美化
 
